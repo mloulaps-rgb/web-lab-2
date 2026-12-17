@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфоліо Артура Величка — студента 4 курсу спеціальності «Інформатика» КДПУ, frontend-розробника">
+    <title>Артур Величко — портфоліо веб-розробника</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Власні стилі -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== Навігація: згортається в бургер-меню на мобільних ===== -->
+<nav class="navbar navbar-expand-lg fixed-top site-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#home"><span class="text-accent">&lt;</span>АВ<span class="text-accent">/&gt;</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Відкрити меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="#about">Про мене</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Навички</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Проєкти</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Контакти</a></li>
+                <li class="nav-item ms-lg-3">
+                    <!-- Перемикач теми -->
+                    <button class="btn btn-sm btn-outline-secondary theme-toggle" id="themeToggle" type="button"
+                            aria-label="Перемкнути світлу / темну тему">
+                        <i class="bi bi-sun-fill"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== Hero section ===== -->
+<header id="home" class="hero d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start reveal">
+                <p class="text-accent fw-semibold mb-2">Привіт, я</p>
+                <h1 class="display-4 fw-bold mb-3">Артур Величко</h1>
+                <p class="lead mb-4">
+                    Студент 4 курсу спеціальності «Інформатика» КДПУ та junior frontend-розробник.
+                    Створюю адаптивні сайти на <strong>HTML</strong>, <strong>CSS</strong>,
+                    <strong>JavaScript</strong> і <strong>Bootstrap</strong>.
+                </p>
+                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-4">
+                    <span class="badge rounded-pill hero-badge">HTML5</span>
+                    <span class="badge rounded-pill hero-badge">CSS3</span>
+                    <span class="badge rounded-pill hero-badge">JavaScript</span>
+                    <span class="badge rounded-pill hero-badge">Bootstrap 5</span>
+                    <span class="badge rounded-pill hero-badge">Git</span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="#projects" class="btn btn-accent btn-lg">Мої проєкти</a>
+                    <a href="#contact" class="btn btn-outline-accent btn-lg">Написати мені</a>
+                </div>
+            </div>
+            <div class="col-lg-5 order-1 order-lg-2 text-center reveal">
+                <!-- Аватар з ініціалами замість фото -->
+                <div class="avatar mx-auto" role="img" aria-label="Аватар Артура Величка">
+                    <span>АВ</span>
+                </div>
+                <p class="mt-3 text-body-secondary"><i class="bi bi-geo-alt-fill text-accent"></i> Кривий Ріг, Україна</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ===== Про мене ===== -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Про мене</h2>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7 reveal">
+                    <p>
+                        Мене звати Артур, я з Кривого Рогу і навчаюсь на 4 курсі спеціальності
+                        «Інформатика» в Криворізькому державному педагогічному університеті (група І-23).
+                    </p>
+                    <p>
+                        Програмувати почав ще в школі: перші програми писав на Pascal, а потім випадково зробив
+                        свою першу HTML-сторінку і зрозумів, що хочу створювати сайти. Відтоді вивчаю
+                        веб-розробку — від верстки до JavaScript.
+                    </p>
+                    <p>
+                        Найбільше мені подобається, коли код перетворюється на щось, чим зручно користуватися
+                        з будь-якого пристрою. Під час педагогічної практики допомагав школярам робити перші
+                        сайти — і переконався, що пояснювати складне простими словами теж уміння розробника.
+                    </p>
+                    <p class="mb-0">
+                        У вільний час граю в шахи, катаюсь на велосипеді та дивлюсь доповіді з frontend-конференцій.
+                        Мета на найближчий рік — опанувати React і влаштуватися junior frontend-розробником.
+                    </p>
+                </div>
+                <div class="col-lg-5 reveal">
+                    <!-- Короткі факти у вигляді списку -->
+                    <div class="card info-card h-100">
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0 facts">
+                                <li><i class="bi bi-mortarboard-fill"></i><span><strong>Освіта:</strong> КДПУ, «Інформатика», 4 курс</span></li>
+                                <li><i class="bi bi-geo-alt-fill"></i><span><strong>Місто:</strong> Кривий Ріг</span></li>
+                                <li><i class="bi bi-code-slash"></i><span><strong>Напрям:</strong> frontend-розробка</span></li>
+                                <li><i class="bi bi-translate"></i><span><strong>Мови:</strong> українська, англійська (B1)</span></li>
+                                <li><i class="bi bi-rocket-takeoff-fill"></i><span><strong>Ціль:</strong> React та перша робота в IT</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Навички (progress bars + badges) ===== -->
+    <section id="skills" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title reveal">Навички та технології</h2>
+            <div class="row g-5">
+                <div class="col-lg-7 reveal">
+                    <!-- Кожен progress bar отримує ширину з атрибута data-level (див. script.js) -->
+                    <div class="skill">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-filetype-html"></i> HTML5</span><span>90%</span></div>
+                        <div class="progress" role="progressbar" aria-label="HTML5" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-filetype-css"></i> CSS3 / адаптивна верстка</span><span>85%</span></div>
+                        <div class="progress" role="progressbar" aria-label="CSS3" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</span><span>80%</span></div>
+                        <div class="progress" role="progressbar" aria-label="Bootstrap 5" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-filetype-js"></i> JavaScript</span><span>70%</span></div>
+                        <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-git"></i> Git / GitHub</span><span>75%</span></div>
+                        <div class="progress" role="progressbar" aria-label="Git" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill mb-0">
+                        <div class="d-flex justify-content-between"><span><i class="bi bi-filetype-py"></i> Python</span><span>60%</span></div>
+                        <div class="progress" role="progressbar" aria-label="Python" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" data-level="60"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 reveal">
+                    <h3 class="h5 mb-3">Також працював з</h3>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge skill-badge">VS Code</span>
+                        <span class="badge skill-badge">Figma</span>
+                        <span class="badge skill-badge">SQL / MySQL</span>
+                        <span class="badge skill-badge">C++</span>
+                        <span class="badge skill-badge">Pascal</span>
+                        <span class="badge skill-badge">GitHub Pages</span>
+                        <span class="badge skill-badge">Chrome DevTools</span>
+                    </div>
+                    <h3 class="h5 mb-3">Зараз вивчаю</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge skill-badge learning">React</span>
+                        <span class="badge skill-badge learning">TypeScript</span>
+                        <span class="badge skill-badge learning">Sass</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Портфоліо проєктів: сітка карток + модальні вікна ===== -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title reveal">Проєкти</h2>
+            <!-- 1 колонка на мобільних, 2 на планшетах, 3 на десктопі -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project1" tabindex="0">
+                        <div class="project-thumb thumb-1"><i class="bi bi-layout-text-window-reverse"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Макет сторінки трьома способами</h3>
+                            <p class="card-text">Лабораторна робота №1: один макет, зверстаний таблицею, float і inline-block.</p>
+                            <span class="badge text-bg-secondary">HTML</span> <span class="badge text-bg-secondary">CSS</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project2" tabindex="0">
+                        <div class="project-thumb thumb-2"><i class="bi bi-person-badge"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Це портфоліо</h3>
+                            <p class="card-text">Лабораторна робота №2: адаптивний сайт-портфоліо на Bootstrap 5 з темною темою.</p>
+                            <span class="badge text-bg-secondary">Bootstrap</span> <span class="badge text-bg-secondary">JS</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project3" tabindex="0">
+                        <div class="project-thumb thumb-3"><i class="bi bi-check2-square"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">To-Do List</h3>
+                            <p class="card-text">Список справ з фільтрами та збереженням у localStorage.</p>
+                            <span class="badge text-bg-secondary">JavaScript</span> <span class="badge text-bg-secondary">CSS</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project4" tabindex="0">
+                        <div class="project-thumb thumb-4"><i class="bi bi-cloud-sun"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Погодний віджет</h3>
+                            <p class="card-text">Прогноз погоди для будь-якого міста через відкритий API.</p>
+                            <span class="badge text-bg-secondary">JavaScript</span> <span class="badge text-bg-secondary">API</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project5" tabindex="0">
+                        <div class="project-thumb thumb-5"><i class="bi bi-easel2"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Сайт шкільного гуртка</h3>
+                            <p class="card-text">Сторінка гуртка інформатики, зроблена під час педагогічної практики.</p>
+                            <span class="badge text-bg-secondary">HTML</span> <span class="badge text-bg-secondary">Bootstrap</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col reveal">
+                    <article class="card project-card h-100" data-bs-toggle="modal" data-bs-target="#project6" tabindex="0">
+                        <div class="project-thumb thumb-6"><i class="bi bi-patch-question"></i></div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Тест-квіз з алгоритмів</h3>
+                            <p class="card-text">Інтерактивний тест з таймером і підрахунком балів для студентів.</p>
+                            <span class="badge text-bg-secondary">JavaScript</span> <span class="badge text-bg-secondary">JSON</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Форма зворотного зв'язку ===== -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title reveal">Зв'яжіться зі мною</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 reveal">
+                    <p class="text-center mb-4">Маєте ідею проєкту чи пропозицію стажування? Напишіть — відповім якомога швидше.</p>
+                    <!-- novalidate: перевірку робимо стилями Bootstrap через script.js -->
+                    <form id="contactForm" class="card info-card p-4 needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Ім'я</label>
+                                <input type="text" class="form-control" id="name" name="name" required minlength="2">
+                                <div class="invalid-feedback">Вкажіть ваше ім'я.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">Вкажіть коректний e-mail.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label">Тема</label>
+                                <select class="form-select" id="subject" name="subject" required>
+                                    <option value="" selected disabled>Оберіть тему...</option>
+                                    <option>Пропозиція роботи / стажування</option>
+                                    <option>Замовлення сайту</option>
+                                    <option>Спільний навчальний проєкт</option>
+                                    <option>Інше</option>
+                                </select>
+                                <div class="invalid-feedback">Оберіть тему повідомлення.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Повідомлення</label>
+                                <textarea class="form-control" id="message" name="message" rows="5" required minlength="10"></textarea>
+                                <div class="invalid-feedback">Напишіть повідомлення (мінімум 10 символів).</div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-accent btn-lg px-5"><i class="bi bi-send-fill"></i> Надіслати</button>
+                            </div>
+                        </div>
+                        <div class="alert alert-success mt-4 mb-0 d-none" id="formSuccess" role="status">
+                            Дякую! Повідомлення прийнято — я зв'яжуся з вами найближчим часом.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <p class="mb-0">&copy; 2026 Артур Величко · Кривий Ріг</p>
+        <div class="d-flex gap-3 social">
+            <a href="https://github.com/mloulaps-rgb" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#home" aria-label="Нагору"><i class="bi bi-arrow-up-circle-fill"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== Модальні вікна проєктів ===== -->
+<div class="modal fade" id="project1" tabindex="-1" aria-labelledby="project1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project1Label">Макет сторінки трьома способами</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-1 rounded mb-3"><i class="bi bi-layout-text-window-reverse"></i></div>
+                <p>Лабораторна робота №1 з веб-програмування. Один і той самий макет (шапка, дві бічні колонки,
+                    основний вміст і підвал) зверстаний трьома способами: таблицею, плаваючими блоками та inline-блоками.</p>
+                <ul>
+                    <li>навігаційне меню між сторінками;</li>
+                    <li>текст з розміткою заголовків h1–h4;</li>
+                    <li>окремі сторінки з малюнком і з формою.</li>
+                </ul>
+                <p class="mb-0"><strong>Технології:</strong> HTML5, CSS3, GitHub Pages.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/mloulaps-rgb/lab1" target="_blank" rel="noopener" class="btn btn-outline-accent"><i class="bi bi-github"></i> Код</a>
+                <a href="https://mloulaps-rgb.github.io/lab1/" target="_blank" rel="noopener" class="btn btn-accent"><i class="bi bi-box-arrow-up-right"></i> Відкрити сайт</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="project2" tabindex="-1" aria-labelledby="project2Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project2Label">Це портфоліо</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-2 rounded mb-3"><i class="bi bi-person-badge"></i></div>
+                <p>Лабораторна робота №2: особисте портфоліо, побудоване на Bootstrap 5.</p>
+                <ul>
+                    <li>адаптивна сітка: 1 / 2 / 3 колонки залежно від ширини екрана;</li>
+                    <li>перемикач світлої та темної теми із запам'ятовуванням вибору;</li>
+                    <li>анімація появи блоків під час прокручування (IntersectionObserver + CSS);</li>
+                    <li>модальні вікна проєктів і форма з перевіркою полів.</li>
+                </ul>
+                <p class="mb-0"><strong>Технології:</strong> HTML5, CSS3, Bootstrap 5, Bootstrap Icons, JavaScript.</p>
+            </div>
+            <div class="modal-footer">
+                <a href="https://github.com/mloulaps-rgb/web-lab-2" target="_blank" rel="noopener" class="btn btn-outline-accent"><i class="bi bi-github"></i> Код</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="project3" tabindex="-1" aria-labelledby="project3Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project3Label">To-Do List</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-3 rounded mb-3"><i class="bi bi-check2-square"></i></div>
+                <p>Застосунок для ведення списку справ. Можна додавати, редагувати й видаляти завдання,
+                    позначати виконані та фільтрувати їх. Список зберігається в localStorage, тому не зникає після
+                    перезавантаження сторінки.</p>
+                <p class="mb-0"><strong>Технології:</strong> JavaScript (DOM, події, localStorage), CSS Flexbox.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="project4" tabindex="-1" aria-labelledby="project4Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project4Label">Погодний віджет</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-4 rounded mb-3"><i class="bi bi-cloud-sun"></i></div>
+                <p>Віджет показує поточну погоду та прогноз на кілька днів для введеного міста. Дані отримує
+                    з відкритого погодного API через fetch, а іконки змінюються залежно від погодних умов.</p>
+                <p class="mb-0"><strong>Технології:</strong> JavaScript (fetch, async/await), REST API, CSS Grid.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="project5" tabindex="-1" aria-labelledby="project5Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project5Label">Сайт шкільного гуртка</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-5 rounded mb-3"><i class="bi bi-easel2"></i></div>
+                <p>Під час педагогічної практики зробив сайт для шкільного гуртка з інформатики: розклад занять,
+                    новини, галерея робіт учнів і сторінка з домашніми завданнями.</p>
+                <p class="mb-0"><strong>Технології:</strong> HTML5, Bootstrap 5, компоненти carousel та accordion.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="project6" tabindex="-1" aria-labelledby="project6Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title h5" id="project6Label">Тест-квіз з алгоритмів</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрити"></button>
+            </div>
+            <div class="modal-body">
+                <div class="project-thumb thumb-6 rounded mb-3"><i class="bi bi-patch-question"></i></div>
+                <p>Інтерактивний тест для повторення тем з алгоритмів і структур даних. Питання завантажуються
+                    з JSON-файлу, є таймер, підрахунок балів і показ правильних відповідей наприкінці.</p>
+                <p class="mb-0"><strong>Технології:</strong> JavaScript, JSON, CSS-анімації.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (потрібен для меню та модальних вікон) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Власний скрипт -->
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+/* =========================================================
+   Портфоліо Артура Величка — власні стилі поверх Bootstrap 5
+   ========================================================= */
+
+/* ---------- Змінні кольорів (CSS custom properties) ---------- */
+:root {
+    --accent: #7c5cff;
+    --accent-2: #22d3ee;
+    --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --nav-height: 64px;
+}
+
+/* Темна тема (за замовчуванням) */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #0f1020;
+    --bs-body-color: #e6e6f0;
+    --section-alt-bg: #15172b;
+    --card-bg: #1b1e36;
+    --nav-bg: rgba(15, 16, 32, 0.85);
+}
+
+/* Світла тема */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f7f7fb;
+    --bs-body-color: #1f2133;
+    --section-alt-bg: #eceef8;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(247, 247, 251, 0.85);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);   /* щоб заголовки не ховалися під меню */
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.text-accent { color: var(--accent) !important; }
+
+/* ---------- Кнопки в акцентному кольорі ---------- */
+.btn-accent {
+    background: var(--accent-gradient);
+    border: none;
+    color: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn-accent:hover,
+.btn-accent:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 92, 255, .35);
+}
+.btn-outline-accent {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    transition: background-color .2s ease, color .2s ease;
+}
+.btn-outline-accent:hover,
+.btn-outline-accent:focus-visible {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Навігація ---------- */
+.site-nav {
+    min-height: var(--nav-height);
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);           /* ефект «матового скла» */
+    border-bottom: 1px solid rgba(124, 92, 255, .15);
+}
+.site-nav .nav-link {
+    position: relative;
+    font-weight: 500;
+}
+/* Анімована лінія під пунктом меню при наведенні */
+.site-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: .5rem;
+    right: .5rem;
+    bottom: .2rem;
+    height: 2px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+}
+.site-nav .nav-link:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+    min-height: 100vh;
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 3rem;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(124, 92, 255, .25), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(34, 211, 238, .18), transparent 40%);
+}
+.hero-badge {
+    background: rgba(124, 92, 255, .15);
+    color: var(--accent);
+    border: 1px solid rgba(124, 92, 255, .4);
+    font-weight: 500;
+    padding: .5em 1em;
+}
+
+/* Аватар з ініціалами та «плаваючою» анімацією */
+.avatar {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent-gradient);
+    box-shadow: 0 0 0 10px rgba(124, 92, 255, .15), 0 20px 50px rgba(124, 92, 255, .35);
+    animation: float 6s ease-in-out infinite;
+}
+.avatar span {
+    font-size: 6rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: .05em;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+}
+
+/* ---------- Секції ---------- */
+.section {
+    padding: 5rem 0;
+}
+.section-alt {
+    background-color: var(--section-alt-bg);
+}
+.section-title {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+/* Градієнтна риска під заголовком секції */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: .75rem auto 0;
+    border-radius: 2px;
+    background: var(--accent-gradient);
+}
+
+/* ---------- Картки ---------- */
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(124, 92, 255, .2);
+    border-radius: 1rem;
+}
+.facts li {
+    display: flex;
+    gap: .75rem;
+    padding: .6rem 0;
+    border-bottom: 1px dashed rgba(124, 92, 255, .25);
+}
+.facts li:last-child { border-bottom: none; }
+.facts i { color: var(--accent); font-size: 1.2rem; }
+
+/* ---------- Навички ---------- */
+.skill { margin-bottom: 1.25rem; }
+.skill i { color: var(--accent); }
+.skill .progress {
+    height: 10px;
+    margin-top: .4rem;
+    background-color: rgba(124, 92, 255, .15);
+}
+.skill .progress-bar {
+    width: 0;                                /* стартова ширина — 0, JS заповнює при появі */
+    background: var(--accent-gradient);
+    transition: width 1.4s cubic-bezier(.22, 1, .36, 1);
+}
+.skill-badge {
+    font-size: .95rem;
+    font-weight: 500;
+    padding: .55em 1em;
+    background: var(--card-bg);
+    color: var(--bs-body-color);
+    border: 1px solid rgba(124, 92, 255, .35);
+    transition: transform .2s ease, background-color .2s ease;
+}
+.skill-badge:hover {
+    transform: translateY(-3px);
+    background: rgba(124, 92, 255, .2);
+}
+.skill-badge.learning { border-style: dashed; }
+
+/* ---------- Картки проєктів (hover-ефекти) ---------- */
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(124, 92, 255, .2);
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.project-card:hover,
+.project-card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(124, 92, 255, .3);
+    border-color: var(--accent);
+    outline: none;
+}
+.project-thumb {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, .9);
+}
+.project-thumb i { transition: transform .4s ease; }
+.project-card:hover .project-thumb i { transform: scale(1.2) rotate(-6deg); }
+
+/* Різні градієнти для обкладинок проєктів */
+.thumb-1 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.thumb-2 { background: linear-gradient(135deg, #7c5cff, #22d3ee); }
+.thumb-3 { background: linear-gradient(135deg, #10b981, #3b82f6); }
+.thumb-4 { background: linear-gradient(135deg, #38bdf8, #6366f1); }
+.thumb-5 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+.thumb-6 { background: linear-gradient(135deg, #14b8a6, #84cc16); }
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 1rem;
+}
+
+/* ---------- Форма ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(124, 92, 255, .25);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    border-top: 1px solid rgba(124, 92, 255, .2);
+}
+.social a {
+    font-size: 1.6rem;
+    color: var(--bs-body-color);
+    transition: color .2s ease, transform .2s ease;
+}
+.social a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* ---------- Анімація появи при скролі ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Якщо користувач вимкнув анімації в системі — показуємо все одразу */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .avatar { animation: none; }
+    .skill .progress-bar { transition: none; }
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 991.98px) {
+    .site-nav .navbar-collapse {
+        padding: 1rem 0;
+    }
+}
+@media (max-width: 767.98px) {
+    .section { padding: 3.5rem 0; }
+    .avatar { width: 180px; height: 180px; }
+    .avatar span { font-size: 4rem; }
+    .hero { min-height: auto; }
+}
